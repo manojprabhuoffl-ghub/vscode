@@ -83,7 +83,8 @@ if (shouldSpawnCli) {
 
 	let firstRequest = true;
 	let firstWebSocket = true;
-
+	let isTesting = true;
+	
 	let address: string | AddressInfo | null = null;
 	const server = http.createServer(async (req, res) => {
 		if (firstRequest) {
@@ -149,6 +150,10 @@ if (shouldSpawnCli) {
 			_remoteExtensionHostAgentServer.dispose();
 		}
 	});
+}
+
+function isUnderTesting() {
+	return isTesting;
 }
 
 function sanitizeStringArg(val: unknown): string | undefined {
